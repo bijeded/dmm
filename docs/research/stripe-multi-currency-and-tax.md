@@ -1,5 +1,21 @@
 # Stripe: multi-currency + tax collection for a Spain-based autónomo
 
+> ## ⚠️ RETRACTED IN PART — WRONG COUNTRY
+>
+> **This document assumes the seller is based in Spain. That assumption was wrong.** DMM Studios operates from **Mexico**.
+>
+> **Do not trust anything below on tax or fees.** Every VAT, reverse-charge, VIES, Stripe Tax, AEAT and fee-table conclusion is void — including the EEA/UK/international fee figures, which do not apply to a Mexican account.
+>
+> **What still holds** is jurisdiction-neutral Stripe product behaviour:
+> - Payment Links never expire; Checkout Session URLs die after ~24h.
+> - Payment Links support `tax_id_collection`, `automatic_tax`, inline `price_data`, custom fields and `restrictions.completed_sessions.limit`.
+> - Adaptive Pricing presents local currency at no cost to the seller.
+> - Payment Links can be created programmatically with a per-quote amount.
+>
+> **Read [`stripe-mexico.md`](./stripe-mexico.md) instead.** It supersedes this document and reaches a different conclusion on the payment rail: SPEI does not work on Payment Links, and OXXO caps at 10,000 MXN unrefundable, so the "Payment Links, not Checkout Sessions" recommendation below does not survive contact with the Mexican market.
+>
+> Kept for the product facts and as honest history. See issue bijeded/dmm#3 for the retraction, and bijeded/dmm#17 for the reopened payment-rail decision.
+
 Research date: **2026-08-05**. Issue: bijeded/dmm#3.
 Scope: what Stripe supports *today* for (a) charging international clients in several currencies, (b) collecting client tax info at checkout — for a Spain-based sole trader selling web design/dev, quoting via an emailed HTML artifact with a payment link.
 
